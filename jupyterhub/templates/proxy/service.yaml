@@ -79,6 +79,7 @@ spec:
     {{- . | toYaml | nindent 4 }}
     {{- end }}
   type: {{ .Values.proxy.service.type }}
+  externalTrafficPolicy: Local
   {{- with .Values.proxy.service.loadBalancerIP }}
   loadBalancerIP: {{ . }}
   {{- end }}

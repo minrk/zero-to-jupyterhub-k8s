@@ -20,6 +20,11 @@ expose JupyterHub using an [Ingress
 controller](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/).
 
 ```{note}
+It is best to make sure that origin IPs are preserved through proxied requests,
+which often requires `externalTrafficPolicy: Local` on the ingress controller's Service.
+```
+
+```{note}
 We used to recommend the [ingress-nginx](https://github.com/kubernetes/ingress-nginx/blob/HEAD/docs/deploy/index.md#using-helm)
 ingress controller if your kubernetes cluster did not come with an Ingress Controller.
 However, that project [has been retired](https://www.kubernetes.dev/blog/2025/11/12/ingress-nginx-retirement/)
